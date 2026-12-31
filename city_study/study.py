@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import statistics
 import tempfile
 from collections import defaultdict
@@ -304,6 +305,14 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
     max_residual = max(row["energy_balance_max_error"] for row in rows)
     max_chargers = max(row["max_chargers_used"] for row in rows)
+    # A number, not a bool, and finite: NaN and infinities are floats too.
+    metrics_finite = all(
+        isinstance(row[key], (int, float))
+        and not isinstance(row[key], bool)
+        and math.isfinite(row[key])
+        for row in rows
+        for key in METRICS
+    )
     gate = {
         "day_runs": len(rows),
         "expected_day_runs": len(VARIANTS) * len(HELD_OUT_YEARS) * DAYS_PER_YEAR,
@@ -312,13 +321,12 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "max_energy_balance_error": max_residual,
         "charger_cap_respected": max_chargers <= CHARGER_COUNT,
         "max_chargers_used": max_chargers,
-        "all_day_metrics_finite": all(
-            all(isinstance(row[key], (int, float)) for key in METRICS) for row in rows
-        ),
+        "all_day_metrics_finite": metrics_finite,
         "pilot_gate_satisfied": (
             len(rows) == len(VARIANTS) * len(HELD_OUT_YEARS) * DAYS_PER_YEAR
             and max_residual < 1e-8
             and max_chargers <= CHARGER_COUNT
+            and metrics_finite
         ),
     }
     return {

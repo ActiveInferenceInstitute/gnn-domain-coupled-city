@@ -1177,7 +1177,7 @@
     "analysis.json": "6445b76f39dd56a7213a03d36fa1a59f742110dcd0d49ee33f83f00ffbe5e078",
     "protocol.json": "cc677cfe0b6cb946b65f713bc4bbbcd7266bd3980bf857f8a269a28fc37a702c"
   },
-  "evidence_manifest_sha256": "d39b85d06e2486f39868590e04a59b2953573b4cc5b2502ba40eb5209edfc757",
+  "evidence_manifest_sha256": "74011b4e262d496615132f76400c2a0c7996b48e54a47008fbbaf15cbcc3cfe9",
   "study": "30",
   "title": "The city as coupled infrastructure"
 }

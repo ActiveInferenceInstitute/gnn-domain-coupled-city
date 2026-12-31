@@ -59,7 +59,15 @@ class CoupledStudyTests(unittest.TestCase):
         self.assertTrue(gate["all_energy_balances_ok"])
         self.assertTrue(gate["charger_cap_respected"])
         self.assertTrue(gate["pilot_gate_satisfied"])
+        self.assertTrue(gate["all_day_metrics_finite"])
         self.assertLessEqual(gate["max_chargers_used"], CHARGER_COUNT)
+        # A non-finite day metric is a float too; it must fail the check and the gate.
+        metric = "peak_kw"
+        for value in (float("nan"), float("inf"), True):
+            broken = [dict(rows[0], **{metric: value}), *rows[1:]]
+            broken_gate = summarize(broken)["gate_checks"]
+            self.assertFalse(broken_gate["all_day_metrics_finite"], value)
+            self.assertFalse(broken_gate["pilot_gate_satisfied"], value)
         self.assertEqual(len(analysis["variants"]), len(VARIANTS))
         separate = analysis["variants"]["separate-no-links"]["totals"]
         routed = analysis["variants"]["routed-both-delay0"]["totals"]
