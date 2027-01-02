@@ -1,0 +1,12 @@
+{
+  "schema": "aii-readiness/v1",
+  "repo": "ActiveInferenceInstitute/gnn-domain-coupled-city",
+  "tier": "python-library",
+  "standard_version": "1.1.0",
+  "default_branch": "main",
+  "baseline": {
+    "commit": "2df3ed4d177107640da4b49e31ac0d7b7a146a7a",
+    "measured_at": "2027-01-01"
+  },
+  "waivers": []
+}
